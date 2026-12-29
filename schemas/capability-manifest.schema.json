@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisweb.dev/schemas/capability-manifest.schema.json",
+  "title": "AegisWeb Capability Manifest",
+  "description": "Declarative zero-trust policy manifest governing browser-based AI agent capabilities, prompt-injection guards, cross-origin egress controls, and human approval gates.",
+  "type": "object",
+  "required": ["manifestVersion", "id", "name", "mode", "defaultDecision", "capabilities"],
+  "additionalProperties": true,
+  "properties": {
+    "manifestVersion": {
+      "const": "aegisweb/v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["enforce", "strict", "audit"]
+    },
+    "defaultDecision": {
+      "type": "string",
+      "enum": ["allow", "ask", "block"]
+    },
+    "trustedOrigins": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "exfilGuard": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "blockCrossOriginPost": { "type": "boolean" },
+        "allowedDataEgressOrigins": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "maxQueryParamLength": {
+          "type": "integer",
+          "minimum": 32
+        },
+        "redactSecrets": { "type": "boolean" }
+      }
+    },
+    "promptInjectionGuard": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "blockHiddenDomInstructions": { "type": "boolean" },
+        "blockZeroWidthPayloads": { "type": "boolean" },
+        "blockRoleOverrides": { "type": "boolean" },
+        "blockMarkdownImageExfil": { "type": "boolean" },
+        "minRiskToBlock": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "spendLimitUsd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "decision", "actions"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "decision": {
+            "type": "string",
+            "enum": ["allow", "ask", "block"]
+          },
+          "priority": { "type": "integer" },
+          "origins": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "selectors": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "urlPatterns": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "maxAmountUsd": { "type": "number", "minimum": 0 },
+          "requireFreshApproval": { "type": "boolean" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

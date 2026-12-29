@@ -1,0 +1,39 @@
+{
+  "siteName": "AegisWeb",
+  "specVersion": "open-agentic-web-mvp/1.0",
+  "description": "Browser-native zero-trust capability firewall, prompt-injection sanitizer, and verifiable SHA-256 audit ledger for Web AI Agents.",
+  "license": "MIT",
+  "trustModel": "local-first-zero-cloud",
+  "policyManifest": ".well-known/aegis-policy.json",
+  "capabilitySchema": "aegisweb/v1",
+  "schemaUrl": "schemas/capability-manifest.schema.json",
+  "networks": [
+    {
+      "id": "aegisweb-guard",
+      "name": "AegisWeb Capability & Audit Network",
+      "role": "security-firewall-and-audit-ledger",
+      "frontAgent": {
+        "id": "aegis-policy-evaluator",
+        "runtime": "browser-native-esm",
+        "offlineCapable": true,
+        "protocols": [
+          "aegisweb:agent-action",
+          "aegisweb:agent-verdict"
+        ],
+        "capabilities": [
+          "evaluate-capability-manifest",
+          "scan-dom-prompt-injection",
+          "redact-sensitive-payloads",
+          "gate-human-approval",
+          "append-sha256-ledger",
+          "verify-ecdsa-audit-bundle"
+        ]
+      }
+    }
+  ],
+  "wellKnown": {
+    "agentManifest": ".well-known/agent-manifest.json",
+    "aegisPolicy": ".well-known/aegis-policy.json",
+    "capabilitySchema": "schemas/capability-manifest.schema.json"
+  }
+}

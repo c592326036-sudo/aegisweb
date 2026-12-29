@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "AegisWeb — Zero-Trust Firewall for AI Agents",
+  "version": "1.0.0",
+  "description": "Local-first zero-trust capability firewall, hidden prompt-injection sanitizer, and SHA-256 hash-chained audit ledger for browser AI agents.",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "AegisWeb Guard",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["core/aegis-engine.global.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'self';"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "aegisweb@open-agentic-web.local",
+      "strict_min_version": "121.0"
+    }
+  }
+}

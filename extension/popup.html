@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none';" />
+  <title>AegisWeb Guard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="cosmos-backdrop"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">AEGISWEB · LOCAL-FIRST</div>
+        <h1>Zero-Trust Guard</h1>
+      </div>
+      <span id="chainBadge" class="badge" role="status">CHECKING</span>
+    </header>
+
+    <div class="hairline"></div>
+
+    <section class="mode-row" aria-label="Firewall mode">
+      <button type="button" class="pill" data-mode="enforce">Enforce</button>
+      <button type="button" class="pill" data-mode="strict">Strict</button>
+      <button type="button" class="pill" data-mode="audit">Audit</button>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi">
+        <span id="statTotal" class="kpi-val">—</span>
+        <span class="kpi-lbl">Events</span>
+      </div>
+      <div class="kpi">
+        <span id="statBlocked" class="kpi-val gold">—</span>
+        <span class="kpi-lbl">Blocked</span>
+      </div>
+      <div class="kpi">
+        <span id="statInjections" class="kpi-val">—</span>
+        <span class="kpi-lbl">Injections</span>
+      </div>
+    </section>
+
+    <div class="hairline"></div>
+
+    <section class="ledger-sec">
+      <div class="sec-head">
+        <span>RECENT LEDGER</span>
+        <span id="headHash" class="mono-dim">—</span>
+      </div>
+      <div id="recentList" class="recent-list" role="region" aria-label="Recent actions" tabindex="0"></div>
+      <p id="capacityWarning" class="status-msg" role="status"></p>
+    </section>
+
+    <footer class="actions">
+      <button type="button" id="btnVerify" class="btn-ghost">Verify</button>
+      <button type="button" id="btnExport" class="btn-gold">Export JSON</button>
+      <button type="button" id="btnOptions" class="btn-platinum">Manifest</button>
+    </footer>
+    <p id="statusMsg" class="status-msg" aria-live="polite"></p>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

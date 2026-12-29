@@ -1,0 +1,33 @@
+{
+  "name": "aegisweb",
+  "version": "1.0.0",
+  "description": "Browser-native zero-trust firewall, prompt-injection sanitizer, and replayable SHA-256 hash-chained audit ledger for Web AI Agents.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./core/aegis-engine.mjs",
+  "exports": {
+    ".": "./core/aegis-engine.mjs"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-core.mjs",
+    "test": "node tests/verify_aegis.mjs",
+    "test:browser": "python qa/capture_qa.py && python qa/extension_ui.py && python qa/extension_mv3.py",
+    "test:all": "npm test && npm run test:browser",
+    "benchmark": "node scripts/benchmark.mjs",
+    "serve": "python -m http.server 8787 --directory demo"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "agentic-web",
+    "ai-agent-security",
+    "webextension",
+    "manifest-v3",
+    "zero-trust",
+    "prompt-injection",
+    "audit-ledger",
+    "webcrypto",
+    "capability-manifest"
+  ]
+}

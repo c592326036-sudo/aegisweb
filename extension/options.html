@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none';" />
+  <title>AegisWeb — Capability Manifest & Audit Verifier</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="cosmos-backdrop"></div>
+  <main class="wrap">
+    <header class="head">
+      <div>
+        <div class="eyebrow">AEGISWEB · LOCAL POLICY CONTROL</div>
+        <h1>Capability Manifest &amp; Ledger Verifier</h1>
+      </div>
+      <div class="head-actions">
+        <button type="button" id="btnReset" class="btn-ghost">Reset Default</button>
+        <button type="button" id="btnSave" class="btn-platinum">Validate &amp; Save</button>
+      </div>
+    </header>
+
+    <div class="hairline"></div>
+
+    <section class="grid">
+      <div class="pane">
+        <div class="pane-head">
+          <h2>Declarative Capability Manifest (aegisweb/v1)</h2>
+          <span id="manifestMsg" class="status" role="status"></span>
+        </div>
+        <textarea id="manifestEditor" spellcheck="false" aria-label="Capability Manifest JSON" aria-describedby="manifestMsg"></textarea>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <h2>Audit Bundle Verification</h2>
+          <span id="bundleMsg" class="status" role="status"></span>
+        </div>
+        <p class="hint">
+          Upload any exported AegisWeb JSON audit bundle to independently recompute its SHA-256 hash chain and verify its ECDSA P-256 signatures completely offline.
+        </p>
+        <div class="upload-row">
+          <input type="file" id="bundleFile" accept=".json,application/json" aria-label="Verify audit bundle JSON" aria-describedby="bundleMsg" />
+          <p id="capacityWarning" class="status" role="status"></p>
+          <button type="button" id="btnExportLocal" class="btn-gold">Export Current Ledger</button>
+          <button type="button" id="btnClearLedger" class="btn-ghost">Clear Local Ledger</button>
+          <p id="ledgerMsg" class="status" role="status"></p>
+        </div>
+        <pre id="verifyOutput" class="output">Awaiting bundle or local ledger check...</pre>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

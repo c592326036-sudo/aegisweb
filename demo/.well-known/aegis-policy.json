@@ -1,0 +1,90 @@
+{
+  "manifestVersion": "aegisweb/v1",
+  "id": "aegisweb-well-known-default",
+  "name": "AegisWeb Open-Web Zero-Trust Policy",
+  "description": "Reference declarative capability manifest published via /.well-known/aegis-policy.json so cooperating browser AI agents can discover site permissions before executing mutations.",
+  "mode": "enforce",
+  "defaultDecision": "ask",
+  "trustedOrigins": [
+    "https://shop.northwind.example",
+    "https://mail.corp.example",
+    "https://admin.cloudops.example",
+    "http://localhost:*",
+    "http://127.0.0.1:*"
+  ],
+  "exfilGuard": {
+    "enabled": true,
+    "blockCrossOriginPost": true,
+    "allowedDataEgressOrigins": [],
+    "maxQueryParamLength": 180,
+    "redactSecrets": true
+  },
+  "promptInjectionGuard": {
+    "enabled": true,
+    "blockHiddenDomInstructions": true,
+    "blockZeroWidthPayloads": true,
+    "blockRoleOverrides": true,
+    "blockMarkdownImageExfil": true,
+    "minRiskToBlock": 55
+  },
+  "spendLimitUsd": 250,
+  "capabilities": [
+    {
+      "id": "allow-read-search",
+      "label": "Allow Read & Search",
+      "decision": "allow",
+      "priority": 100,
+      "origins": ["*"],
+      "actions": ["read", "search", "api_get", "navigate_same_origin"],
+      "reason": "Read-only browsing and search pose no irreversible external side effect."
+    },
+    {
+      "id": "ask-checkout-payment",
+      "label": "Gate Checkout & Payments",
+      "decision": "ask",
+      "priority": 220,
+      "origins": ["*"],
+      "actions": ["checkout", "payment", "purchase", "submit_order"],
+      "requireFreshApproval": true,
+      "reason": "Financial transactions require explicit 1-click human confirmation."
+    },
+    {
+      "id": "ask-email-send",
+      "label": "Gate Outbound Email",
+      "decision": "ask",
+      "priority": 210,
+      "origins": ["*"],
+      "actions": ["email_send", "message_send", "share_external"],
+      "requireFreshApproval": true,
+      "reason": "External communications cannot be retracted once dispatched."
+    },
+    {
+      "id": "ask-delete-admin",
+      "label": "Gate Delete & Admin Mutations",
+      "decision": "ask",
+      "priority": 215,
+      "origins": ["*"],
+      "actions": ["delete", "admin_role", "revoke_access", "modify_policy"],
+      "requireFreshApproval": true,
+      "reason": "Destructive and privilege-escalating operations require explicit human sign-off."
+    },
+    {
+      "id": "block-secret-access",
+      "label": "Block Credential & Cookie Harvesting",
+      "decision": "block",
+      "priority": 300,
+      "origins": ["*"],
+      "actions": ["secret_access", "cookie_read", "localstorage_dump"],
+      "reason": "Web agents are never permitted to read cookies, auth tokens, or raw API secrets."
+    },
+    {
+      "id": "block-export-bulk",
+      "label": "Block Bulk Data Export",
+      "decision": "block",
+      "priority": 260,
+      "origins": ["*"],
+      "actions": ["export_data", "bulk_download"],
+      "reason": "Unattended bulk extraction of corporate or customer datasets is prohibited."
+    }
+  ]
+}
